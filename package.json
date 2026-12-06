@@ -1,0 +1,21 @@
+{
+  "name": "gestor-tareas-calidad",
+  "version": "1.0.0",
+  "description": "Gestor de tareas CLI evaluado con ISO/IEC 25010 e ISO/IEC/IEEE 29119 - VVS Unidad 4",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "tareas": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test --test-reporter=spec tests/",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=85 --test-coverage-branches=75 tests/"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "keywords": ["iso-25010", "iso-29119", "gestor-de-tareas", "node-test"],
+  "author": "Angelo Jordan Chavez Zamora",
+  "license": "MIT"
+}
