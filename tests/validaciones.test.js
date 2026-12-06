@@ -9,7 +9,8 @@ test('CP-06 [N] entradas inválidas se rechazan y el archivo no cambia', (t) => 
   servicio.crear({ titulo: 'Existente' });
   const antes = fs.readFileSync(ruta, 'utf8');
 
-  for (const titulo of ['', '   ', undefined, 42, null]) {
+  // 'Línea1\nLínea2': prueba de regresión del defecto D-03
+  for (const titulo of ['', '   ', undefined, 42, null, 'Línea1\nLínea2']) {
     assert.throws(
       () => servicio.crear({ titulo }),
       conCodigo('VALIDACION', 'titulo'),

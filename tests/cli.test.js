@@ -37,10 +37,13 @@ test('CP-10 [P/N] CLI de extremo a extremo: códigos de salida y mensajes sin tr
     ['ver', 'inexistente'],
     ['crear', '   '],
     ['volar'],
+    ['listar', '--estado'], // regresión D-02
+    ['crear', 'Con desc vacía', '--desc'], // regresión D-02
   ]) {
     const r = tareas(ruta, ...args);
     assert.equal(r.codigo, 1, `"${args.join(' ')}" debe salir con 1`);
     assert.match(r.error, /Error|desconocido/);
+    assert.equal(r.salida, '', 'un error no debe producir salida normal');
     assert.doesNotMatch(r.error, /\n\s+at /, 'no debe mostrar la traza interna');
   }
 
