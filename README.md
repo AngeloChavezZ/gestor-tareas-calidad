@@ -82,6 +82,7 @@ docs/
   02-diseno-y-arquitectura.md       Fase B: módulos, modelo de datos, decisiones
   03-plan-y-casos-de-prueba.md      Fase C: plan ISO/IEC/IEEE 29119-3 y 12 casos
   04-metricas-y-validacion.md       Fases D y E: ejecución, defectos, métricas, dictamen
+  informe/                          informe PDF de seis apartados (y su fuente HTML)
 evidencias/            salidas reales de cada ejecución, cobertura y pruebas manuales
 .github/workflows/ci.yml  pruebas y cobertura en Node 22 y 24
 ```

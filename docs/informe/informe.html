@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Chavez_Angelo_VVS_U4</title>
+<style>
+  @page { size: A4; margin: 2.2cm 2cm 2cm 2.2cm;
+    @bottom-right { content: counter(page); font: 9pt "Segoe UI", Arial, sans-serif; color: #555; }
+    @bottom-left { content: "Verificación y Validación de Software · Unidad 4"; font: 8pt "Segoe UI", Arial, sans-serif; color: #888; } }
+  @page :first { @bottom-right { content: none; } @bottom-left { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.42; color: #1d1d1f; margin: 0; }
+  h1 { font-size: 15pt; color: #12355b; border-bottom: 2px solid #12355b; padding-bottom: 3px; margin: 0 0 8px; break-after: avoid; }
+  h2 { font-size: 11.5pt; color: #12355b; margin: 12px 0 5px; break-after: avoid; }
+  p { margin: 0 0 7px; text-align: justify; }
+  ul, ol { margin: 0 0 7px; padding-left: 20px; } li { margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 9px; font-size: 8.6pt; line-height: 1.3; break-inside: auto; }
+  th { background: #12355b; color: #fff; text-align: left; font-weight: 600; padding: 3px 5px; }
+  td { border-bottom: 1px solid #d5dbe3; padding: 3px 5px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f4f7fb; }
+  .cap { font-size: 8.5pt; color: #555; margin: -5px 0 9px; font-style: italic; text-align: left; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.8pt; }
+  pre.term { background: #1e2430; color: #e6e9ef; font: 7.9pt/1.35 Consolas, "Cascadia Mono", monospace; padding: 7px 9px; border-radius: 4px; margin: 4px 0 8px; white-space: pre-wrap; break-inside: avoid; }
+  pre.term .ok { color: #7ee2a8; } pre.term .ko { color: #ff8a8a; } pre.term .dim { color: #9aa3b2; }
+  .refl { border-left: 4px solid #c8902e; background: #fbf6ec; padding: 6px 10px; margin: 8px 0 4px; break-inside: avoid; }
+  .refl h2 { margin-top: 0; color: #8a5d12; font-size: 10.5pt; }
+  .refl p { margin-bottom: 5px; } .refl p:last-child { margin-bottom: 0; }
+  .ok-t { color: #13703a; font-weight: 600; } .ko-t { color: #b3261e; font-weight: 600; }
+  .dict { border: 2px solid #13703a; background: #eef8f1; padding: 7px 11px; margin: 6px 0 9px; break-inside: avoid; }
+  .dict b.big { font-size: 12.5pt; color: #13703a; }
+  .section { margin-top: 14px; }
+  .cover { break-after: page; }
+  .two { display: flex; gap: 14px; align-items: flex-start; } .two > div { flex: 1; }
+  /* Portada */
+  .cover { height: 25.3cm; display: flex; flex-direction: column; text-align: center; }
+  .cover .uni { font-size: 17pt; font-weight: 700; color: #12355b; letter-spacing: .5px; margin-top: 10px; }
+  .cover .car { font-size: 12pt; color: #333; margin-top: 4px; }
+  .cover .tit { margin-top: 2.6cm; font-size: 21pt; font-weight: 700; color: #12355b; line-height: 1.2; }
+  .cover .sub { font-size: 13pt; color: #333; margin-top: 10px; }
+  .cover .tipo { font-size: 11pt; color: #8a5d12; margin-top: 14px; text-transform: uppercase; letter-spacing: 1.5px; }
+  .cover table { width: 80%; margin: auto auto 0; font-size: 10.5pt; }
+  .cover td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #d5dbe3; background: none !important; }
+  .cover td:first-child { font-weight: 600; color: #12355b; width: 36%; }
+  .toc { margin-top: 0; } .toc li { margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<div class="cover">
+  <div class="uni">UNIVERSIDAD POLITÉCNICA SALESIANA</div>
+  <div class="car">Carrera de Ingeniería en Software</div>
+  <div class="tit">Auditoría de calidad y validación de un<br>gestor de tareas en JavaScript</div>
+  <div class="sub">Evaluación con ISO/IEC 25010 e ISO/IEC/IEEE 29119</div>
+  <div class="tipo">Informe técnico-reflexivo</div>
+  <table>
+    <tr><td>Asignatura</td><td>Verificación y Validación de Software</td></tr>
+    <tr><td>Número de Unidad</td><td>Unidad 4 — Normas internacionales</td></tr>
+    <tr><td>Nombre de la actividad</td><td>Auditoría de calidad y validación de un producto de software con estándares internacionales</td></tr>
+    <tr><td>Nombre del estudiante</td><td>Angelo Jordan Chavez Zamora</td></tr>
+    <tr><td>Repositorio GitHub</td><td>https://github.com/AngeloChavezZ/gestor-tareas-calidad</td></tr>
+    <tr><td>Fecha de entrega</td><td>06/12/2026</td></tr>
+  </table>
+</div>
+
+<!-- ============================ 1 ============================ -->
+<div class="section">
+<h1>1. Contexto y alcance</h1>
+<p>Un equipo debe decidir si una aplicación de gestión de tareas está lista para entregarse. El producto evaluado es una herramienta de línea de comandos en Node.js (≥ 22, ES Modules, sin dependencias) que permite <b>crear, consultar, actualizar el estado y eliminar</b> tareas, con persistencia en un archivo JSON, validación de entradas y errores tipados. La aplicación se construyó para esta actividad; la evaluación es original. La pregunta que guía el trabajo es: <i>¿hay evidencia objetiva y reproducible suficiente para aceptar la entrega?</i></p>
+
+<h2>1.1 Usuarios, funciones y riesgos</h2>
+<table>
+<thead><tr><th style="width:24%">Usuario</th><th>Necesidad principal</th></tr></thead>
+<tbody>
+<tr><td>U1. Estudiante o profesional individual</td><td>Registrar y seguir sus pendientes sin perder información.</td></tr>
+<tr><td>U2. Líder de un equipo pequeño</td><td>Consultar y filtrar tareas por estado y cambiar su avance.</td></tr>
+<tr><td>U3. Desarrollador que mantiene la herramienta</td><td>Entender, modificar y volver a verificar el código con rapidez.</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th style="width:6%">ID</th><th>Riesgo del producto</th><th style="width:10%">Nivel</th><th style="width:22%">Casos que lo tratan</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>Pérdida o corrupción del archivo de datos (corte durante la escritura, edición manual).</td><td><b>Alto</b></td><td>CP-05, CP-09</td></tr>
+<tr><td>R2</td><td>Aceptar datos inválidos (título vacío, estado inexistente) y guardar registros inconsistentes.</td><td><b>Alto</b></td><td>CP-06, CP-07, CP-08</td></tr>
+<tr><td>R3</td><td>Una operación básica produce un resultado incorrecto.</td><td>Medio</td><td>CP-01 a CP-04, CP-10</td></tr>
+<tr><td>R4</td><td>Mensajes de error confusos o trazas internas mostradas al usuario.</td><td>Medio</td><td>CP-10</td></tr>
+<tr><td>R5</td><td>Degradación del tiempo de respuesta al crecer el archivo.</td><td>Bajo</td><td>CP-11</td></tr>
+<tr><td>R6</td><td>Instrucciones de instalación no reproducibles.</td><td>Medio</td><td>CP-12 (manual)</td></tr>
+</tbody></table>
+
+<h2>1.2 Atributos de calidad seleccionados (ISO/IEC 25010:2023)</h2>
+<p>Se seleccionaron cuatro características (el mínimo era tres), elegidas por los riesgos y no por exhaustividad: <b>Adecuación funcional</b> (completitud y corrección; R2, R3), <b>Fiabilidad</b> (tolerancia a fallos y recuperabilidad; R1), <b>Mantenibilidad</b> (modularidad y capacidad de prueba; R6, usuario U3) y <b>Eficiencia de desempeño</b> (comportamiento temporal; R5). Se excluyeron, con su motivo, <i>Compatibilidad</i> (no interopera con otros sistemas), <i>Seguridad</i> (herramienta local monousuario, sin autenticación) y <i>Capacidad de interacción</i> y <i>Flexibilidad</i>, que solo se observan de forma indirecta.</p>
+
+<h2>1.3 Matriz de calidad y trazabilidad</h2>
+<table>
+<thead><tr><th style="width:13%">Necesidad</th><th style="width:14%">Atributo</th><th style="width:19%">Requisito</th><th style="width:19%">Métrica / criterio</th><th style="width:13%">Método de prueba</th><th style="width:11%">Evidencia</th><th style="width:11%">Decisión</th></tr></thead>
+<tbody>
+<tr><td>N1 Registrar pendientes</td><td>Adec. funcional – completitud</td><td>RF-01 Crear (título 1–120, desc. ≤ 500)</td><td>Operaciones básicas con caso aprobado = 100 %</td><td>Partición de equivalencia (CP-01)</td><td>E4</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N2 Ver mis tareas</td><td>Adec. funcional – corrección</td><td>RF-02 Listar, filtrar, obtener</td><td>100 % de aserciones correctas</td><td>Caja negra (CP-02)</td><td>E4</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N3 Seguir el avance</td><td>Adec. funcional – corrección</td><td>RF-03 Cambiar estado</td><td>Estado y fecha correctos 100 %</td><td>Caja negra (CP-03)</td><td>E4</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N4 Depurar la lista</td><td>Adec. funcional – completitud</td><td>RF-04 Eliminar</td><td>Eliminada no consultable; resto intacto</td><td>Caja negra (CP-04)</td><td>E4</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N5 No perder datos</td><td>Fiabilidad – recuperabilidad</td><td>RNF-01 Persistencia atómica</td><td>0 tareas perdidas; 0 archivos <code>.tmp</code></td><td>Integración (CP-05)</td><td>E4</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N6 Datos consistentes</td><td>Adec. funcional – corrección</td><td>RF-05 Rechazar entradas inválidas</td><td>100 % rechazadas; archivo sin cambios</td><td>Valores límite (CP-06/07/08)</td><td>E3→E4</td><td class="ok-t">Cumple tras D-03</td></tr>
+<tr><td>N7 Seguir ante fallos</td><td>Fiabilidad – tolerancia a fallos</td><td>RNF-02 Respaldo de JSON corrupto</td><td>Continuidad y respaldo 100 %</td><td>Inyección de fallos (CP-09)</td><td>E4</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N8 Mensajes claros</td><td>Adec. funcional – pertinencia</td><td>RNF-03 Códigos de salida 0/1/2</td><td>Código esperado en 100 % de comandos</td><td>Extremo a extremo (CP-10)</td><td>E3→E4</td><td class="ok-t">Cumple tras D-02</td></tr>
+<tr><td>N9 Respuesta ágil</td><td>Eficiencia – comp. temporal</td><td>RNF-04 500 tareas</td><td>≤ 5 s</td><td>Rendimiento (CP-11)</td><td>E4</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N10 Código verificable</td><td>Mantenib. – capacidad de prueba</td><td>RNF-05 Cobertura de <code>src/</code></td><td>Líneas ≥ 85 %, ramas ≥ 75 %</td><td>Cobertura V8</td><td>cobertura.txt</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N11 Código modificable</td><td>Mantenib. – modularidad</td><td>RNF-06 Módulos de responsabilidad única</td><td>Módulo ≤ 200 líneas; CLI sin acceso al archivo</td><td>Inspección</td><td>docs/02</td><td class="ok-t">Cumple</td></tr>
+<tr><td>N12 Instalar sin ayuda</td><td>Mantenib. – capacidad de prueba</td><td>RNF-07 README reproducible</td><td>Clon limpio → verde en ≤ 3 comandos</td><td>Manual (CP-12)</td><td>E5</td><td class="ok-t">Cumple</td></tr>
+</tbody></table>
+
+<h2>1.4 Criterios de aceptación fijados antes de probar</h2>
+<p>Los criterios se registraron en el primer commit (<code>1527c17</code>), antes de escribir las pruebas, para que no se ajustaran a los resultados. Obligatorios: <b>CA-1</b> 100 % de operaciones básicas cubiertas; <b>CA-2</b> cero defectos críticos o altos abiertos; <b>CA-3</b> ≥ 80 % de casos aprobados. Complementarios: CA-4 tasa de ejecución 100 %; CA-5 entradas inválidas rechazadas sin modificar datos; CA-6 recuperación con respaldo; CA-7 cobertura ≥ 85 %/75 %; CA-8 500 tareas en ≤ 5 s; CA-9 README en ≤ 3 comandos. Regla: <i>aceptable</i> si se cumple todo; <i>aceptable con condiciones</i> si se cumplen CA-1 a CA-3 pero falla algún complementario o quedan riesgos residuales que exigen acciones; <i>requiere correcciones</i> si falla un obligatorio. Los umbrales son <b>didácticos</b>, no exigencias de las normas.</p>
+
+<div class="refl"><h2>Reflexión crítica — contexto y alcance</h2>
+<p>ISO/IEC 25010 ofrece nueve características, pero evaluarlas todas habría producido una matriz extensa y superficial. Elegirlas a partir de los riesgos obligó a justificar también lo que se dejaba fuera, y eso hizo visible un supuesto importante: la herramienta es monousuario. Si ese supuesto cambiara (por ejemplo, un equipo compartiendo el archivo), Seguridad y Compatibilidad pasarían a ser relevantes y la matriz quedaría incompleta.</p>
+<p>Fijar los criterios antes de probar fue más difícil de lo esperado: los umbrales (80 %, 85 %, 5 s) son decisiones del evaluador, no de la norma, y un umbral demasiado bajo convierte la aceptación en un trámite. Además, la regla de decisión tenía un solapamiento (un producto podía cumplir todos los criterios y, a la vez, tener riesgos residuales). Lo detecté recién al emitir el dictamen; en una siguiente evaluación definiría reglas mutuamente excluyentes desde el inicio.</p></div>
+</div>
+
+<!-- ============================ 2 ============================ -->
+<div class="section">
+<h1>2. Diseño y arquitectura</h1>
+<p>El gestor se organizó en tres capas con dependencias en un solo sentido. La CLI solo conoce el servicio; el servicio recibe por inyección un repositorio con <code>cargar()</code>/<code>guardar()</code>, un reloj y un generador de identificadores. Así las reglas de negocio se prueban con archivos temporales y fechas fijas, y la CLI se prueba como proceso real.</p>
+<div class="two">
+<div style="flex:1.05">
+<svg viewBox="0 0 360 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="10">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#12355b"/></marker></defs>
+  <text x="10" y="30" fill="#555">usuario</text><line x1="50" y1="26" x2="88" y2="26" stroke="#12355b" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="90" y="8" width="170" height="38" rx="5" fill="#e8eef6" stroke="#12355b"/><text x="175" y="24" text-anchor="middle" font-weight="700" fill="#12355b">cli.js</text><text x="175" y="38" text-anchor="middle" fill="#333" font-size="8.5">argumentos · salida · códigos 0/1/2</text>
+  <line x1="175" y1="46" x2="175" y2="78" stroke="#12355b" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="90" y="80" width="170" height="38" rx="5" fill="#e8eef6" stroke="#12355b"/><text x="175" y="96" text-anchor="middle" font-weight="700" fill="#12355b">servicioTareas.js</text><text x="175" y="110" text-anchor="middle" fill="#333" font-size="8.5">crear · listar · estado · eliminar</text>
+  <line x1="260" y1="99" x2="278" y2="99" stroke="#12355b" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="280" y="84" width="76" height="30" rx="5" fill="#fbf6ec" stroke="#c8902e"/><text x="318" y="103" text-anchor="middle" font-size="9" fill="#8a5d12">validaciones.js</text>
+  <line x1="175" y1="118" x2="175" y2="150" stroke="#12355b" stroke-width="1.4" marker-end="url(#a)"/><text x="182" y="138" fill="#555" font-size="8">cargar()/guardar() inyectado</text>
+  <rect x="90" y="152" width="170" height="38" rx="5" fill="#e8eef6" stroke="#12355b"/><text x="175" y="168" text-anchor="middle" font-weight="700" fill="#12355b">repositorioJson.js</text><text x="175" y="182" text-anchor="middle" fill="#333" font-size="8.5">tmp + rename · respaldo .corrupto-*</text>
+  <line x1="175" y1="190" x2="175" y2="214" stroke="#12355b" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="120" y="216" width="110" height="26" rx="13" fill="#fff" stroke="#888"/><text x="175" y="233" text-anchor="middle" fill="#333">data/tareas.json</text>
+  <rect x="4" y="80" width="74" height="110" rx="5" fill="#f4f4f4" stroke="#aaa" stroke-dasharray="3 2"/><text x="41" y="126" text-anchor="middle" font-size="9" fill="#444">errores.js</text><text x="41" y="140" text-anchor="middle" font-size="7.5" fill="#666">usado por</text><text x="41" y="150" text-anchor="middle" font-size="7.5" fill="#666">todas las capas</text>
+</svg>
+<p class="cap">Figura 1. Vista de módulos y dependencias.</p>
+</div>
+<div>
+<table>
+<thead><tr><th>Módulo</th><th>Responsabilidad</th><th>Líneas</th></tr></thead>
+<tbody>
+<tr><td><code>cli.js</code></td><td>Interfaz y códigos de salida</td><td>112</td></tr>
+<tr><td><code>servicioTareas.js</code></td><td>Reglas de negocio</td><td>72</td></tr>
+<tr><td><code>repositorioJson.js</code></td><td>Persistencia segura</td><td>67</td></tr>
+<tr><td><code>validaciones.js</code></td><td>Reglas de entrada</td><td>66</td></tr>
+<tr><td><code>errores.js</code></td><td>Errores con código estable</td><td>37</td></tr>
+<tr><td><code>index.js</code></td><td>API pública</td><td>4</td></tr>
+</tbody></table>
+<p style="font-size:9pt">Modelo de datos: <code>id</code> (UUID v4), <code>titulo</code> (1–120, sin caracteres de control), <code>descripcion</code> (≤ 500), <code>estado</code> (<code>pendiente</code> · <code>en_progreso</code> · <code>completada</code>), <code>creadaEn</code> y <code>actualizadaEn</code> (ISO 8601).</p>
+</div>
+</div>
+
+<h2>2.1 Decisiones de diseño orientadas a la calidad</h2>
+<table>
+<thead><tr><th style="width:33%">Decisión</th><th style="width:24%">Atributo ISO/IEC 25010</th><th>Motivo</th></tr></thead>
+<tbody>
+<tr><td>Escribir en un archivo temporal y renombrarlo</td><td>Fiabilidad – tolerancia a fallos</td><td>Un corte a mitad de escritura no deja el JSON a medias; si falla, el temporal se elimina.</td></tr>
+<tr><td>Ante JSON corrupto: respaldar como <code>.corrupto-&lt;fecha&gt;</code> y continuar</td><td>Fiabilidad – recuperabilidad</td><td>El usuario no pierde el archivo dañado y puede seguir trabajando; se avisa por <code>stderr</code>.</td></tr>
+<tr><td>Validación centralizada con errores tipados (<code>VALIDACION</code>, <code>NO_ENCONTRADO</code>, <code>PERSISTENCIA</code>)</td><td>Adecuación funcional – corrección</td><td>Ningún dato inválido llega al archivo; las pruebas verifican el código del error y no el texto.</td></tr>
+<tr><td>Inyección de repositorio, reloj y generador de id</td><td>Mantenibilidad – capacidad de prueba</td><td>Resultados deterministas y casos aislados en directorios temporales.</td></tr>
+<tr><td>Sin dependencias; <code>node:test</code> y cobertura V8 nativos</td><td>Mantenibilidad / reproducibilidad</td><td><code>npm test</code> funciona sin <code>npm install</code> y sin vulnerabilidades de terceros.</td></tr>
+</tbody></table>
+<p>El manejo de errores se traduce en la CLI a tres códigos de salida: <b>0</b> éxito, <b>1</b> error del usuario (validación, id inexistente, comando u opción incorrectos) y <b>2</b> error interno o de almacenamiento. Nunca se muestra la traza interna. El repositorio sigue la estructura exigida: <code>src/</code>, <code>tests/</code>, <code>docs/</code> (cuatro documentos, uno por fase), <code>evidencias/</code>, <code>README.md</code> y un workflow de GitHub Actions que ejecuta pruebas y cobertura en Node 22 y 24.</p>
+
+<div class="refl"><h2>Reflexión crítica — diseño y arquitectura</h2>
+<p>La decisión con más impacto en la verificación fue la inyección de dependencias: sin ella, CP-03 (fecha de actualización) y CP-09 (archivo corrupto) habrían dependido del reloj real y del archivo del usuario. Aquí la capacidad de prueba se diseñó en el producto, no se agregó después. Esto confirma que en ISO/IEC 25010 la mantenibilidad condiciona cuánta evidencia se puede obtener de los demás atributos.</p>
+<p>El diseño también tiene límites que acepté de forma consciente: no hay control de concurrencia y cada operación reescribe todo el archivo. Son decisiones razonables para un uso monousuario, pero no deben quedar implícitas. Por eso aparecen como riesgos residuales en el apartado 5 y no como virtudes del diseño.</p></div>
+</div>
+
+<!-- ============================ 3 ============================ -->
+<div class="section">
+<h1>3. Plan y casos de prueba</h1>
+<h2>3.1 Plan de pruebas (estructura ISO/IEC/IEEE 29119-3)</h2>
+<table>
+<tbody>
+<tr><td style="width:19%"><b>Objetivo</b></td><td>Obtener evidencia objetiva para decidir si el gestor v1.0 cumple CA-1 a CA-9 y puede entregarse.</td></tr>
+<tr><td><b>Alcance</b></td><td><b>Incluye:</b> las cuatro operaciones, validación y valores límite, persistencia, recuperación ante corrupción, CLI de extremo a extremo, rendimiento y reproducibilidad. <b>Excluye:</b> concurrencia entre procesos, seguridad, accesibilidad y otros sistemas operativos fuera del CI.</td></tr>
+<tr><td><b>Niveles y técnicas</b></td><td>Unitario/integración (servicio + archivo real), sistema (CLI como proceso hijo), no funcional (rendimiento) y manual. Partición de equivalencia, valores límite, inyección de fallos y priorización por riesgos.</td></tr>
+<tr><td><b>Ambiente</b></td><td>Windows 11, Node.js 24.21.0, npm 11.19.0, <code>node:test</code> y cobertura V8. Cada caso usa su propio directorio temporal, por lo que los casos son independientes y repetibles. CI en Ubuntu con Node 22 y 24.</td></tr>
+<tr><td><b>Riesgos del proyecto de prueba</b></td><td>(a) El tiempo depende del equipo, por eso se fija un equipo de referencia y un umbral holgado. (b) Una misma persona diseña y prueba (sesgo de confirmación), por eso los criterios se fijan antes y se incluyen casos negativos. (c) Hay diferencias de sistema de archivos entre Windows y Linux, por eso se usa CI.</td></tr>
+<tr><td><b>Responsables</b></td><td>Angelo Chavez: diseño, automatización, ejecución y análisis. Docente: revisión del dictamen.</td></tr>
+<tr><td><b>Criterios</b></td><td><b>Entrada:</b> el código importa sin errores y los criterios están en git. <b>Suspensión:</b> un defecto que impida ejecutar el resto; se reanuda tras corregirlo y reejecutar. <b>Salida:</b> 100 % de casos ejecutados, defectos registrados con severidad y corregidos reejecutados.</td></tr>
+</tbody></table>
+
+<h2>3.2 Casos de prueba</h2>
+<p>Se diseñaron <b>12 casos</b> (lo mínimo eran ocho): cinco positivos, cuatro negativos o de límite, uno de recuperación, uno de desempeño y uno manual. <b>Once están automatizados</b> (lo mínimo eran cinco).</p>
+<table>
+<thead><tr><th style="width:6%">ID</th><th style="width:6%">Tipo</th><th style="width:30%">Entrada / pasos</th><th>Resultado esperado</th><th style="width:9%">Auto.</th></tr></thead>
+<tbody>
+<tr><td>CP-01</td><td>P</td><td>Crear <code>"  Preparar informe  "</code> con descripción</td><td>Id, título recortado, estado <code>pendiente</code>, fecha ISO; guardada en el archivo</td><td>Sí</td></tr>
+<tr><td>CP-02</td><td>P</td><td>3 tareas, una completada; listar, filtrar, obtener</td><td>3 tareas; el filtro devuelve 1; obtener devuelve la exacta</td><td>Sí</td></tr>
+<tr><td>CP-03</td><td>P</td><td>pendiente → en_progreso → completada</td><td>Estado final correcto; <code>actualizadaEn</code> = reloj inyectado</td><td>Sí</td></tr>
+<tr><td>CP-04</td><td>P</td><td>Eliminar 1 de 2 tareas</td><td>La eliminada da <code>NO_ENCONTRADO</code>; la otra sigue intacta</td><td>Sí</td></tr>
+<tr><td>CP-05</td><td>P</td><td>Crear con una instancia y abrir otra sobre el mismo archivo</td><td>Datos idénticos; sin <code>.tmp</code> residuales</td><td>Sí</td></tr>
+<tr><td>CP-06</td><td>N</td><td>Título <code>""</code>, <code>"   "</code>, <code>undefined</code>, <code>42</code>, <code>null</code>, con salto de línea; descripción <code>{}</code></td><td><code>VALIDACION</code> en cada uno; archivo byte a byte igual</td><td>Sí</td></tr>
+<tr><td>CP-07</td><td>L</td><td>Título 1/120/121; descripción 500/501</td><td>Se aceptan 1, 120 y 500; se rechazan 121 y 501 con el campo correcto</td><td>Sí</td></tr>
+<tr><td>CP-08</td><td>N</td><td>Estado <code>terminada</code>, id inexistente o vacío, filtro <code>x</code></td><td><code>VALIDACION</code> / <code>NO_ENCONTRADO</code>; datos sin cambios</td><td>Sí</td></tr>
+<tr><td>CP-09</td><td>R</td><td>Archivo con JSON truncado y con <code>{}</code></td><td>Lista vacía, aviso, respaldo con el contenido original, nueva tarea guardada</td><td>Sí</td></tr>
+<tr><td>CP-10</td><td>P/N</td><td>Proceso hijo: flujo completo + 6 comandos erróneos</td><td>Salida 0 en lo válido y 1 en errores; sin trazas ni salida normal</td><td>Sí</td></tr>
+<tr><td>CP-11</td><td>D</td><td>Crear 500 tareas y listarlas</td><td>500 tareas en ≤ 5 000 ms</td><td>Sí</td></tr>
+<tr><td>CP-12</td><td>P</td><td>Clon limpio → <code>cd</code> → <code>npm test</code></td><td>Pruebas en verde con 3 comandos, sin <code>npm install</code></td><td>Manual</td></tr>
+</tbody></table>
+<p class="cap">P = positivo, N = negativo, L = límite, R = recuperación, D = desempeño. Trazabilidad completa requisito → caso en <code>docs/03-plan-y-casos-de-prueba.md</code>.</p>
+
+<div class="refl"><h2>Reflexión crítica — plan y casos</h2>
+<p>El plan resultó útil cuando algo falló. La primera ejecución no corrió ningún caso, y como el plan ya definía un criterio de suspensión, la decisión de detenerse, corregir y reejecutar estaba tomada de antemano y no se improvisó. Esa es la función de ISO/IEC/IEEE 29119-3: dejar las decisiones del proceso escritas antes de necesitarlas.</p>
+<p>La limitación del diseño apareció después. Partí las entradas del <i>servicio</i> (título, estado, id) con cuidado, pero no las de la <i>CLI</i> (opciones sin valor) ni la de caracteres de control. Las técnicas de caja negra solo cubren las particiones que el diseñador imagina. Por eso la sesión exploratoria no fue un añadido, sino lo que encontró dos de los tres defectos.</p></div>
+</div>
+
+<!-- ============================ 4 ============================ -->
+<div class="section">
+<h1>4. Ejecución y métricas</h1>
+<h2>4.1 Registro de ejecuciones y defectos</h2>
+<table>
+<thead><tr><th style="width:6%">Ejec.</th><th style="width:10%">Commit</th><th>Qué se ejecutó y resultado</th><th style="width:13%">Aprobados</th></tr></thead>
+<tbody>
+<tr><td>E1</td><td><code>2552d86</code></td><td><code>npm test</code>: el script pasaba la carpeta <code>tests/</code> a <code>node --test</code>, que la trató como módulo. Ningún caso se ejecutó (<b>D-01</b>). Se aplicó el criterio de suspensión.</td><td class="ko-t">0 / 11</td></tr>
+<tr><td>E2</td><td><code>234bf85</code></td><td>Tras corregir D-01: todos los casos automatizados en verde. Luego, una sesión exploratoria de la CLI (11 comandos) encontró <b>D-02</b> y <b>D-03</b>.</td><td class="ok-t">11 / 11</td></tr>
+<tr><td>E3</td><td><code>b1a9a76</code>*</td><td>Pruebas de regresión añadidas y ejecutadas <b>antes</b> de corregir: CP-06 y CP-10 fallan, lo que confirma ambos defectos.</td><td class="ko-t">9 / 11</td></tr>
+<tr><td>E4</td><td><code>23b268b</code></td><td>Reejecución completa tras la corrección, más la cobertura.</td><td class="ok-t">11 / 11</td></tr>
+<tr><td>E5</td><td><code>2258e19</code></td><td>CP-12 manual: clon limpio → <code>npm test</code> (3 comandos, sin <code>node_modules</code>).</td><td class="ok-t">1 / 1</td></tr>
+</tbody></table>
+<p class="cap">* Pruebas del commit <code>b1a9a76</code> ejecutadas sobre el <code>src/</code> sin corregir de <code>4382f1f</code>. Todas las salidas están en <code>evidencias/</code>.</p>
+<table>
+<thead><tr><th style="width:6%">ID</th><th>Defecto</th><th style="width:9%">Severidad</th><th style="width:27%">Causa raíz y corrección</th><th style="width:9%">Estado</th></tr></thead>
+<tbody>
+<tr><td>D-01</td><td><code>npm test</code> no ejecutaba ningún caso.</td><td><b>Alta</b></td><td>Se supuso, sin comprobarlo, que <code>node --test</code> aceptaba una carpeta. Se cambió por el patrón <code>"tests/**/*.test.js"</code>.</td><td class="ok-t">Cerrado</td></tr>
+<tr><td>D-02</td><td><code>listar --estado</code> sin valor listaba <b>todo</b> en silencio; <code>crear "X" --desc</code> se aceptaba igual.</td><td>Media</td><td>Las opciones incompletas no se validaban. Ahora devuelven <code>ErrorValidacion</code> y código 1.</td><td class="ok-t">Cerrado</td></tr>
+<tr><td>D-03</td><td>Un título con salto de línea se mostraba como dos tareas en el listado.</td><td>Media</td><td>No había regla sobre caracteres de control. Ahora se rechazan en el título y la descripción se muestra en una sola línea.</td><td class="ok-t">Cerrado</td></tr>
+</tbody></table>
+
+<div class="two">
+<div>
+<pre class="term"><span class="dim">$ npm test   # E4, commit 23b268b</span>
+<span class="ok">✔</span> CP-10 CLI de extremo a extremo (1634 ms)
+<span class="ok">✔</span> CP-01 crear una tarea válida (41 ms)
+<span class="ok">✔</span> CP-02 consultar: listar, filtrar, obtener
+<span class="ok">✔</span> CP-03 actualizar estado registra la fecha
+<span class="ok">✔</span> CP-04 eliminar sin afectar a las demás
+<span class="ok">✔</span> CP-05 persistencia entre sesiones
+<span class="ok">✔</span> CP-09 recuperación ante archivo corrupto
+<span class="ok">✔</span> CP-11 crear y listar 500 tareas (1386 ms)
+<span class="dim">ℹ tiempo medido: 1373 ms (2.75 ms por creación)</span>
+<span class="ok">✔</span> CP-06 entradas inválidas se rechazan
+<span class="ok">✔</span> CP-07 valores límite 1/120/121 y 500/501
+<span class="ok">✔</span> CP-08 estado inválido, id inexistente
+ℹ tests 11  ℹ pass 11  ℹ fail 0</pre>
+<p class="cap">Figura 2. Extracto de <code>evidencias/ejecucion-3-reejecucion.txt</code> (nombres abreviados).</p>
+</div>
+<div>
+<svg viewBox="0 0 300 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="9">
+  <text x="150" y="12" text-anchor="middle" font-weight="700" fill="#12355b" font-size="10">% de casos aprobados por ejecución</text>
+  <line x1="34" y1="140" x2="292" y2="140" stroke="#888"/>
+  <line x1="34" y1="40" x2="292" y2="40" stroke="#eee"/><text x="30" y="43" text-anchor="end" fill="#666">100</text>
+  <line x1="34" y1="60" x2="292" y2="60" stroke="#c8902e" stroke-dasharray="4 3"/><text x="30" y="63" text-anchor="end" fill="#8a5d12">80</text><text x="290" y="56" text-anchor="end" fill="#8a5d12" font-size="8">umbral CA-3</text>
+  <text x="30" y="143" text-anchor="end" fill="#666">0</text>
+  <rect x="52" y="138" width="40" height="2" fill="#b3261e"/><text x="72" y="132" text-anchor="middle" fill="#b3261e" font-weight="700">0 %</text><text x="72" y="154" text-anchor="middle" fill="#333">E1</text>
+  <rect x="112" y="40" width="40" height="100" fill="#13703a"/><text x="132" y="34" text-anchor="middle" fill="#13703a" font-weight="700">100 %</text><text x="132" y="154" text-anchor="middle" fill="#333">E2</text>
+  <rect x="172" y="58.2" width="40" height="81.8" fill="#c8902e"/><text x="192" y="52" text-anchor="middle" fill="#8a5d12" font-weight="700">81,8 %</text><text x="192" y="154" text-anchor="middle" fill="#333">E3</text>
+  <rect x="232" y="40" width="40" height="100" fill="#13703a"/><text x="252" y="34" text-anchor="middle" fill="#13703a" font-weight="700">100 %</text><text x="252" y="154" text-anchor="middle" fill="#333">E4</text>
+  <text x="163" y="167" text-anchor="middle" fill="#555" font-size="8">E3 baja porque se añadieron pruebas de regresión que debían fallar</text>
+</svg>
+<p class="cap">Figura 3. Evolución del porcentaje de aprobados.</p>
+</div>
+</div>
+
+<h2>4.2 Indicadores</h2>
+<table>
+<thead><tr><th style="width:30%">Indicador</th><th style="width:28%">Cálculo</th><th>Valor</th><th style="width:16%">Criterio</th></tr></thead>
+<tbody>
+<tr><td>Porcentaje de casos aprobados</td><td>aprobados / ejecutados (E4 + E5)</td><td><b>12 / 12 = 100 %</b></td><td class="ok-t">≥ 80 % (CA-3)</td></tr>
+<tr><td>Tasa de ejecución</td><td>ejecutados / planificados</td><td><b>12 / 12 = 100 %</b></td><td class="ok-t">100 % (CA-4)</td></tr>
+<tr><td>Defectos abiertos por severidad</td><td>conteo al cierre</td><td>Crítica <b>0</b> · Alta <b>0</b> · Media <b>0</b> · Baja <b>0</b> (encontrados: 1 alta, 2 media)</td><td class="ok-t">0 crít./altos (CA-2)</td></tr>
+<tr><td>Operaciones básicas cubiertas</td><td>operaciones con caso aprobado / 4</td><td><b>4 / 4 = 100 %</b></td><td class="ok-t">100 % (CA-1)</td></tr>
+<tr><td>Grado de automatización</td><td>automatizados / total</td><td>11 / 12 = 91,7 %</td><td class="ok-t">≥ 5 casos</td></tr>
+<tr><td>Densidad de defectos</td><td>defectos / KLOC (328 líneas no vacías)</td><td>≈ 9,1 defectos/KLOC</td><td>Informativa</td></tr>
+<tr><td><b>Métrica técnica:</b> cobertura de <code>src/</code></td><td><code>npm run coverage</code> (V8; falla bajo el umbral)</td><td>Líneas <b>96,05 %</b> · ramas <b>89,19 %</b> · funciones 89,66 %</td><td class="ok-t">≥ 85 % / 75 % (CA-7)</td></tr>
+<tr><td>Comportamiento temporal</td><td>CP-11, 500 creaciones + listado</td><td>1 373 ms (2,75 ms/operación)</td><td class="ok-t">≤ 5 000 ms (CA-8)</td></tr>
+</tbody></table>
+<p><b>Interpretación y limitaciones.</b> (1) El 100 % de aprobados mide la conformidad con los casos <i>escritos</i>, no la ausencia de defectos: en E2 todo estaba en verde y aun así había dos defectos. (2) La cobertura es alta pero desigual. Lo no cubierto (<code>repositorioJson.js</code> 48–50 y 59–63, <code>errores.js</code> 34–36, <code>cli.js</code> 96–98) es justamente el camino de fallo de almacenamiento, ligado al riesgo más alto (R1). Ese camino se verificó solo una vez, de forma manual, con un archivo de solo lectura: devolvió código 2 y no dejó <code>.tmp</code>. Tampoco se midió la fuerza de las aserciones con pruebas de mutación. (3) El rendimiento se midió en un solo equipo y con una carga pequeña; el costo crece linealmente porque cada operación reescribe el archivo. (4) La evidencia local es de Windows; Linux depende del CI. (5) No hubo independencia entre desarrollador y probador.</p>
+
+<div class="refl"><h2>Reflexión crítica — ejecución y métricas</h2>
+<p>La métrica más reveladora no fue la final, sino su evolución (Figura 3). Una caída de 100 % a 81,8 % en E3 parece un retroceso, pero fue deliberada: escribí las pruebas de regresión antes de corregir para demostrar que podían fallar. Si se reportara solo el valor final, se perdería la evidencia de que los defectos existían y fueron corregidos.</p>
+<p>También aprendí a desconfiar del porcentaje de cobertura. Un 96 % sugiere que casi todo está probado, pero el 4 % restante se concentra en el escenario de mayor impacto. Una métrica es útil cuando se interpreta junto con los riesgos, no cuando se compara solo con un umbral.</p></div>
+</div>
+
+<!-- ============================ 5 ============================ -->
+<div class="section">
+<h1>5. Informe de validación</h1>
+<h2>5.1 Cumplimiento de los criterios de aceptación</h2>
+<table>
+<thead><tr><th style="width:8%">Criterio</th><th>Descripción</th><th style="width:26%">Resultado</th><th style="width:10%">Estado</th></tr></thead>
+<tbody>
+<tr><td>CA-1</td><td>Operaciones básicas cubiertas por casos aprobados</td><td>4 / 4 (CP-01 a CP-04, CP-10)</td><td class="ok-t">Cumple</td></tr>
+<tr><td>CA-2</td><td>Defectos críticos o altos abiertos = 0</td><td>0 (D-01 alta, cerrado)</td><td class="ok-t">Cumple</td></tr>
+<tr><td>CA-3</td><td>Casos aprobados ≥ 80 %</td><td>100 %</td><td class="ok-t">Cumple</td></tr>
+<tr><td>CA-4 a CA-6</td><td>Ejecución 100 %; inválidas rechazadas; recuperación</td><td>100 %; CP-06/07/08; CP-09</td><td class="ok-t">Cumple</td></tr>
+<tr><td>CA-7 a CA-9</td><td>Cobertura; 500 tareas ≤ 5 s; README ≤ 3 comandos</td><td>96,05/89,19 %; 1,37 s; 3 comandos</td><td class="ok-t">Cumple</td></tr>
+</tbody></table>
+
+<h2>5.2 Riesgos residuales</h2>
+<table>
+<thead><tr><th style="width:6%">ID</th><th>Riesgo que permanece</th><th style="width:11%">Nivel</th><th style="width:26%">Tratamiento</th></tr></thead>
+<tbody>
+<tr><td>RR1</td><td>Dos procesos que escriben a la vez pierden la última actualización (no hay bloqueo).</td><td><b>Alto</b> (prob. media, impacto alto)</td><td>Condición C2 y mejora M1</td></tr>
+<tr><td>RR2</td><td>Los fallos de escritura y de respaldo (disco lleno, permisos) no tienen prueba automatizada.</td><td>Medio</td><td>Mejora M2</td></tr>
+<tr><td>RR3</td><td>La recuperación descarta el contenido dañado para la sesión; reparar el respaldo es manual.</td><td>Bajo</td><td>Documentado en el README</td></tr>
+<tr><td>RR4</td><td>Degradación lineal con miles de tareas.</td><td>Bajo</td><td>Monitorear; almacenamiento incremental si se superan 10 000</td></tr>
+<tr><td>RR5</td><td>Comportamiento en Linux/macOS no observado localmente.</td><td>Bajo</td><td>Condición C1 (CI)</td></tr>
+</tbody></table>
+
+<h2>5.3 Dictamen</h2>
+<div class="dict"><b class="big">ACEPTABLE CON CONDICIONES</b><br>
+Se cumplen los tres criterios obligatorios y los seis complementarios. Sin embargo, la regla de decisión clasifica como «con condiciones» el caso en que <b>quedan riesgos residuales que requieren acciones</b>. RR1 es de nivel alto y no está mitigado en el código, y RR2 deja sin prueba automatizada el camino de fallo del riesgo principal (R1). Emitir «aceptable» a secas ocultaría esos riesgos, y emitir «requiere correcciones» contradiría la evidencia: ninguna función básica falla y no hay defectos abiertos.</div>
+<table>
+<thead><tr><th style="width:6%">ID</th><th>Condición para la entrega</th><th style="width:17%">Responsable</th><th style="width:20%">Plazo</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td>Publicar el repositorio, confirmar el CI en verde (Node 22 y 24 en Linux) y repetir CP-12 desde GitHub.</td><td>Angelo Chavez</td><td>Antes de la entrega</td></tr>
+<tr><td>C2</td><td>Declarar en el README que el uso es monousuario (un proceso a la vez) hasta implementar M1.</td><td>Angelo Chavez</td><td>Cumplida (README §3)</td></tr>
+</tbody></table>
+
+<h2>5.4 Mejoras priorizadas</h2>
+<table>
+<thead><tr><th style="width:9%">Prioridad</th><th>Mejora</th><th style="width:19%">Riesgo / atributo</th><th style="width:26%">Indicador de éxito</th></tr></thead>
+<tbody>
+<tr><td><b>M1 · Alta</b></td><td>Bloqueo de archivo (<code>.lock</code> con reintentos) o verificación de versión antes de guardar, para impedir actualizaciones perdidas.</td><td>RR1 · Fiabilidad – tolerancia a fallos</td><td>Prueba con 2 procesos concurrentes: 0 actualizaciones perdidas en 100 repeticiones.</td></tr>
+<tr><td><b>M2 · Media</b></td><td>Automatizar los fallos de almacenamiento con inyección de errores (ruta que es un directorio, solo lectura, <code>fs</code> simulado).</td><td>RR2 · Fiabilidad y capacidad de prueba</td><td>Ramas de <code>repositorioJson.js</code> y <code>cli.js</code> ≥ 90 %; <code>ErrorPersistencia</code> cubierto.</td></tr>
+<tr><td><b>M3 · Media</b></td><td>Incorporar la partición de argumentos de la CLI al diseño de casos y medir la fuerza de las pruebas con pruebas de mutación (p. ej., Stryker).</td><td>Defectos tipo D-02/D-03 · Capacidad de prueba</td><td>Puntuación de mutación ≥ 80 %.</td></tr>
+</tbody></table>
+
+<div class="refl"><h2>Reflexión crítica — informe de validación</h2>
+<p>El dictamen fue la decisión más difícil, porque todos los números eran favorables. La tentación era concluir «aceptable». Pero validar es responder si el producto sirve a sus usuarios en su contexto de uso, no solo si pasa sus pruebas. Un líder de equipo (U2) que compartiera el archivo podría perder cambios sin ningún aviso. Por eso el dictamen se apoya en los riesgos residuales y no solo en los indicadores.</p>
+<p>También reconozco que la frontera entre «aceptable» y «aceptable con condiciones» dependió de una regla que redacté con un solapamiento. La resolví a favor de la opción más conservadora y lo declaro abiertamente, porque un dictamen fundamentado debe mostrar también sus puntos débiles.</p></div>
+</div>
+
+<!-- ============================ 6 ============================ -->
+<div class="section">
+<h1>6. Aprendizaje</h1>
+<ol>
+<li><b>Las normas estructuran decisiones, no las toman.</b> ISO/IEC 25010 dio el vocabulario para pasar de «que funcione bien» a requisitos medibles por atributo. ISO/IEC/IEEE 29119 dio la estructura para que el plan, los casos y los registros fueran trazables. Pero los umbrales, la severidad y el dictamen fueron juicios propios que tuve que justificar.</li>
+<li><b>La trazabilidad sirve en ambos sentidos.</b> Con la matriz se puede ir de una necesidad del usuario a la línea de evidencia que la respalda, y también al revés: ver qué riesgo queda sin evidencia, como R1 y su camino de fallo sin automatizar.</li>
+<li><b>Una prueba solo vale si puede fallar.</b> D-01 mostró que una suite que «no falla» porque no se ejecuta da una falsa tranquilidad. Las pruebas de regresión de D-02 y D-03 se escribieron primero en rojo por esa razón.</li>
+<li><b>Lo exploratorio complementa lo diseñado.</b> Los 11 casos sistemáticos estaban en verde y aun así 20 minutos de exploración encontraron dos defectos. En adelante reservaré tiempo de exploración en el plan, no como actividad opcional.</li>
+<li><b>Reproducibilidad es calidad.</b> No depender de paquetes externos, usar directorios temporales por caso y un README de 3 comandos hicieron que cualquier evidencia pueda regenerarse. Eso es lo que permite que un docente o un auditor verifique el dictamen y no solo lo lea.</li>
+</ol>
+
+<div class="refl"><h2>Reflexión crítica — aprendizaje</h2>
+<p>Comparado con la Unidad 3 (TDD), el cambio de perspectiva fue pasar de «¿el código hace lo que especifiqué?» a «¿hay evidencia suficiente para que otra persona tome una decisión?». En TDD la prueba guía el diseño. En una auditoría, la prueba es evidencia y su valor depende de su trazabilidad, de su reproducibilidad y de que sus limitaciones se declaren con honestidad.</p>
+<p>La mayor limitación de este trabajo es la falta de independencia: diseñé, implementé, probé y dictaminé yo mismo. Las medidas tomadas (criterios fijados antes de probar y registrados en git, casos negativos y exploración) reducen el sesgo, pero no lo eliminan. En un entorno real pediría que otra persona ejecutara CP-12 y revisara el dictamen. Esa revisión debería ser la condición número cero de cualquier aceptación.</p></div>
+
+<h2>Referencias</h2>
+<p style="font-size:9.3pt">ISO/IEC. (2023). <i>ISO/IEC 25010:2023 Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model</i>. ISO.<br>
+ISO/IEC/IEEE. (2021). <i>ISO/IEC/IEEE 29119-2:2021 Software and systems engineering — Software testing — Part 2: Test processes</i>. ISO.<br>
+ISO/IEC/IEEE. (2021). <i>ISO/IEC/IEEE 29119-3:2021 Software and systems engineering — Software testing — Part 3: Test documentation</i>. ISO.<br>
+Universidad Politécnica Salesiana. (s. f.). <i>Guía didáctica de Verificación y Validación de Software, Unidad 4</i>.<br>
+OpenJS Foundation. (2026). <i>Node.js v24 documentation: Test runner (node:test)</i>. https://nodejs.org/api/test.html</p>
+</div>
+
+</body>
+</html>
