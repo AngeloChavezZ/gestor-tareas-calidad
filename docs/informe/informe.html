@@ -222,7 +222,8 @@
 <tr><td>E2</td><td><code>234bf85</code></td><td>Tras corregir D-01: todos los casos automatizados en verde. Luego, una sesión exploratoria de la CLI (11 comandos) encontró <b>D-02</b> y <b>D-03</b>.</td><td class="ok-t">11 / 11</td></tr>
 <tr><td>E3</td><td><code>b1a9a76</code>*</td><td>Pruebas de regresión añadidas y ejecutadas <b>antes</b> de corregir: CP-06 y CP-10 fallan, lo que confirma ambos defectos.</td><td class="ko-t">9 / 11</td></tr>
 <tr><td>E4</td><td><code>23b268b</code></td><td>Reejecución completa tras la corrección, más la cobertura.</td><td class="ok-t">11 / 11</td></tr>
-<tr><td>E5</td><td><code>2258e19</code></td><td>CP-12 manual: clon limpio → <code>npm test</code> (3 comandos, sin <code>node_modules</code>).</td><td class="ok-t">1 / 1</td></tr>
+<tr><td>E5</td><td><code>2b75fe7</code></td><td>CP-12 manual: clon limpio <b>desde GitHub</b> → <code>npm test</code> (3 comandos, sin <code>node_modules</code>).</td><td class="ok-t">1 / 1</td></tr>
+<tr><td>E6</td><td><code>2b75fe7</code></td><td>CI en GitHub Actions (Ubuntu, Node 22 y 24), run 47718433460: pruebas y cobertura en verde.</td><td class="ok-t">2 / 2 jobs</td></tr>
 </tbody></table>
 <p class="cap">* Pruebas del commit <code>b1a9a76</code> ejecutadas sobre el <code>src/</code> sin corregir de <code>4382f1f</code>. Todas las salidas están en <code>evidencias/</code>.</p>
 <table>
@@ -281,7 +282,7 @@
 <tr><td><b>Métrica técnica:</b> cobertura de <code>src/</code></td><td><code>npm run coverage</code> (V8; falla bajo el umbral)</td><td>Líneas <b>96,05 %</b> · ramas <b>89,19 %</b> · funciones 89,66 %</td><td class="ok-t">≥ 85 % / 75 % (CA-7)</td></tr>
 <tr><td>Comportamiento temporal</td><td>CP-11, 500 creaciones + listado</td><td>1 373 ms (2,75 ms/operación)</td><td class="ok-t">≤ 5 000 ms (CA-8)</td></tr>
 </tbody></table>
-<p><b>Interpretación y limitaciones.</b> (1) El 100 % de aprobados mide la conformidad con los casos <i>escritos</i>, no la ausencia de defectos: en E2 todo estaba en verde y aun así había dos defectos. (2) La cobertura es alta pero desigual. Lo no cubierto (<code>repositorioJson.js</code> 48–50 y 59–63, <code>errores.js</code> 34–36, <code>cli.js</code> 96–98) es justamente el camino de fallo de almacenamiento, ligado al riesgo más alto (R1). Ese camino se verificó solo una vez, de forma manual, con un archivo de solo lectura: devolvió código 2 y no dejó <code>.tmp</code>. Tampoco se midió la fuerza de las aserciones con pruebas de mutación. (3) El rendimiento se midió en un solo equipo y con una carga pequeña; el costo crece linealmente porque cada operación reescribe el archivo. (4) La evidencia local es de Windows; Linux depende del CI. (5) No hubo independencia entre desarrollador y probador.</p>
+<p><b>Interpretación y limitaciones.</b> (1) El 100 % de aprobados mide la conformidad con los casos <i>escritos</i>, no la ausencia de defectos: en E2 todo estaba en verde y aun así había dos defectos. (2) La cobertura es alta pero desigual. Lo no cubierto (<code>repositorioJson.js</code> 48–50 y 59–63, <code>errores.js</code> 34–36, <code>cli.js</code> 96–98) es justamente el camino de fallo de almacenamiento, ligado al riesgo más alto (R1). Ese camino se verificó solo una vez, de forma manual, con un archivo de solo lectura: devolvió código 2 y no dejó <code>.tmp</code>. Tampoco se midió la fuerza de las aserciones con pruebas de mutación. (3) El rendimiento se midió en un solo equipo y con una carga pequeña; el costo crece linealmente porque cada operación reescribe el archivo. (4) La evidencia es de Windows (local) y Linux (CI); macOS no se probó. (5) No hubo independencia entre desarrollador y probador.</p>
 
 <div class="refl"><h2>Reflexión crítica — ejecución y métricas</h2>
 <p>La métrica más reveladora no fue la final, sino su evolución (Figura 3). Una caída de 100 % a 81,8 % en E3 parece un retroceso, pero fue deliberada: escribí las pruebas de regresión antes de corregir para demostrar que podían fallar. Si se reportara solo el valor final, se perdería la evidencia de que los defectos existían y fueron corregidos.</p>
@@ -310,7 +311,7 @@
 <tr><td>RR2</td><td>Los fallos de escritura y de respaldo (disco lleno, permisos) no tienen prueba automatizada.</td><td>Medio</td><td>Mejora M2</td></tr>
 <tr><td>RR3</td><td>La recuperación descarta el contenido dañado para la sesión; reparar el respaldo es manual.</td><td>Bajo</td><td>Documentado en el README</td></tr>
 <tr><td>RR4</td><td>Degradación lineal con miles de tareas.</td><td>Bajo</td><td>Monitorear; almacenamiento incremental si se superan 10 000</td></tr>
-<tr><td>RR5</td><td>Comportamiento en Linux/macOS no observado localmente.</td><td>Bajo</td><td>Condición C1 (CI)</td></tr>
+<tr><td>RR5</td><td>Comportamiento en macOS no observado (Linux verificado en CI).</td><td>Bajo</td><td>Agregar macOS a la matriz de CI</td></tr>
 </tbody></table>
 
 <h2>5.3 Dictamen</h2>
@@ -319,7 +320,7 @@ Se cumplen los tres criterios obligatorios y los seis complementarios. Sin embar
 <table>
 <thead><tr><th style="width:6%">ID</th><th>Condición para la entrega</th><th style="width:17%">Responsable</th><th style="width:20%">Plazo</th></tr></thead>
 <tbody>
-<tr><td>C1</td><td>Publicar el repositorio, confirmar el CI en verde (Node 22 y 24 en Linux) y repetir CP-12 desde GitHub.</td><td>Angelo Chavez</td><td>Antes de la entrega</td></tr>
+<tr><td>C1</td><td>Publicar el repositorio, confirmar el CI en verde (Node 22 y 24 en Linux) y repetir CP-12 desde GitHub.</td><td>Angelo Chavez</td><td>Cumplida (run 47718433460, E5)</td></tr>
 <tr><td>C2</td><td>Declarar en el README que el uso es monousuario (un proceso a la vez) hasta implementar M1.</td><td>Angelo Chavez</td><td>Cumplida (README §3)</td></tr>
 </tbody></table>
 

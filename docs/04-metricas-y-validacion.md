@@ -11,7 +11,8 @@ Ambiente: Windows 11, Node.js 24.21.0, npm 11.19.0. Todas las salidas están en 
 | E2-X | `234bf85` | Sesión exploratoria de la CLI (≈ 20 min, 11 comandos) | Hallazgos **D-02** y **D-03**; fallo de escritura bien controlado | `exploratoria-cli.txt` |
 | E3 | `src` de `4382f1f` + pruebas de `b1a9a76` | Pruebas de regresión añadidas antes de corregir | 9/11 aprobados (CP-06 y CP-10 fallan, confirmando D-02 y D-03) | `regresion-antes-de-corregir.txt` |
 | E4 | `23b268b` | Reejecución completa + cobertura | **11/11** aprobados; líneas 96,05 %, ramas 89,19 % | `ejecucion-3-reejecucion.txt`, `cobertura.txt` |
-| E5 | `2258e19` | CP-12 manual: clon limpio → `npm test` | Aprobado con 3 comandos, sin `npm install` | `reproduccion-clon-limpio.txt` |
+| E5 | `2b75fe7` | CP-12 manual: clon limpio **desde GitHub** → `npm test` | Aprobado con 3 comandos, sin `npm install` | `reproduccion-clon-limpio.txt` |
+| E6 | `2b75fe7` | Workflow de CI en GitHub Actions (Ubuntu, Node 22 y 24), run 47718433460 | Pruebas y cobertura en verde en ambas versiones | `ci-github-actions.txt` |
 
 ## 2. Registro de defectos
 
@@ -69,10 +70,9 @@ operación) frente a un límite de 5 000 ms → **cumple CA-8** con margen de 3,
 * **Falta de independencia:** la misma persona desarrolló y probó, lo que introduce sesgo
   de confirmación. Se mitigó fijando criterios antes de probar (commit `1527c17`) y con una
   sesión exploratoria, pero no se elimina.
-* **Plataforma:** la evidencia local es de Windows; la ejecución en Linux (Node 22 y 24)
-  depende del workflow de CI una vez publicado el repositorio.
-* CP-12 se clonó desde la copia local porque el repositorio remoto aún no existía; debe
-  repetirse desde GitHub.
+* **Plataforma:** la evidencia local es de Windows y la de Linux proviene del CI (Node 22 y 24,
+  run 47718433460). macOS no se probó.
+* CP-12 se repitió clonando desde GitHub (E5); el resultado coincide con el clon local inicial.
 
 ## 4. Riesgos residuales
 
@@ -82,7 +82,7 @@ operación) frente a un límite de 5 000 ms → **cumple CA-8** con margen de 3,
 | RR2 | Fallos de escritura/respaldo (disco lleno, permisos) sin prueba automatizada | Baja | Alto | Medio | Mejora M2 |
 | RR3 | La recuperación descarta el contenido dañado para la sesión; el usuario debe reparar a mano el respaldo | Baja | Medio | Bajo | Documentado en README |
 | RR4 | Degradación lineal con miles de tareas | Baja | Medio | Bajo | Monitorear; índice o almacenamiento incremental si se supera 10 000 tareas |
-| RR5 | Comportamiento en Linux/macOS no observado localmente | Baja | Medio | Bajo | Condición C1 (CI) |
+| RR5 | Comportamiento en macOS no observado (Linux verificado en CI) | Baja | Bajo | Bajo | Agregar `macos-latest` a la matriz de CI |
 
 ## 5. Matriz de calidad — decisión por requisito
 
@@ -99,7 +99,7 @@ operación) frente a un límite de 5 000 ms → **cumple CA-8** con margen de 3,
 | RNF-04 Rendimiento | Eficiencia – comportamiento temporal | ≤ 5 s | 1,37 s | E4 | **Cumple** |
 | RNF-05 Cobertura | Mantenibilidad – capacidad de prueba | ≥ 85 % / ≥ 75 % | 96,05 % / 89,19 % | `cobertura.txt` | **Cumple** (con RR2) |
 | RNF-06 Modularidad | Mantenibilidad – modularidad | Módulos ≤ 200 líneas; CLI sin acceso a archivo | Máx. 112 líneas; CLI solo usa el servicio | `docs/02` | **Cumple** |
-| RNF-07 README | Mantenibilidad – capacidad de prueba | ≤ 3 comandos | 3 comandos | E5 | **Cumple** (repetir desde GitHub) |
+| RNF-07 README | Mantenibilidad – capacidad de prueba | ≤ 3 comandos | 3 comandos desde GitHub | E5 | **Cumple** |
 
 ## 6. Dictamen
 
@@ -123,7 +123,7 @@ Condiciones para la entrega:
 
 | ID | Condición | Responsable | Plazo |
 |----|-----------|-------------|-------|
-| C1 | Publicar el repositorio, confirmar el workflow de CI en verde (Node 22 y 24 en Linux) y repetir CP-12 desde GitHub | Angelo Chavez | Antes de la entrega |
+| C1 | Publicar el repositorio, confirmar el workflow de CI en verde (Node 22 y 24 en Linux) y repetir CP-12 desde GitHub | Angelo Chavez | Cumplida (run 47718433460 y E5) |
 | C2 | Declarar en el README que la herramienta es de uso monousuario/un proceso a la vez hasta implementar M1 | Angelo Chavez | Antes de la entrega (hecho) |
 
 ## 7. Mejoras priorizadas
