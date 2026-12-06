@@ -222,8 +222,8 @@
 <tr><td>E2</td><td><code>d50aaa4</code></td><td>Tras corregir D-01: todos los casos automatizados en verde. Luego, una sesión exploratoria de la CLI (11 comandos) encontró <b>D-02</b> y <b>D-03</b>.</td><td class="ok-t">11 / 11</td></tr>
 <tr><td>E3</td><td><code>e524543</code>*</td><td>Pruebas de regresión añadidas y ejecutadas <b>antes</b> de corregir: CP-06 y CP-10 fallan, lo que confirma ambos defectos.</td><td class="ko-t">9 / 11</td></tr>
 <tr><td>E4</td><td><code>c83e0c5</code></td><td>Reejecución completa tras la corrección, más la cobertura.</td><td class="ok-t">11 / 11</td></tr>
-<tr><td>E5</td><td><code>e870442</code></td><td>CP-12 manual: clon limpio <b>desde GitHub</b> → <code>npm test</code> (3 comandos, sin <code>node_modules</code>).</td><td class="ok-t">1 / 1</td></tr>
-<tr><td>E6</td><td><code>e870442</code></td><td>CI en GitHub Actions (Ubuntu, Node 22 y 24), run 47718433460: pruebas y cobertura en verde.</td><td class="ok-t">2 / 2 jobs</td></tr>
+<tr><td>E5</td><td><code>87b1583</code></td><td>CP-12 manual: clon limpio <b>desde GitHub</b> → <code>npm test</code> (3 comandos, sin <code>node_modules</code>).</td><td class="ok-t">1 / 1</td></tr>
+<tr><td>E6</td><td><code>87b1583</code></td><td>CI en GitHub Actions (Ubuntu, Node 22 y 24), run 47718860883: pruebas y cobertura en verde.</td><td class="ok-t">2 / 2 jobs</td></tr>
 </tbody></table>
 <p class="cap">* Pruebas del commit <code>e524543</code> ejecutadas sobre el <code>src/</code> sin corregir de <code>a71f612</code>. Todas las salidas están en <code>evidencias/</code>.</p>
 <table>
@@ -320,7 +320,7 @@ Se cumplen los tres criterios obligatorios y los seis complementarios. Sin embar
 <table>
 <thead><tr><th style="width:6%">ID</th><th>Condición para la entrega</th><th style="width:17%">Responsable</th><th style="width:20%">Plazo</th></tr></thead>
 <tbody>
-<tr><td>C1</td><td>Publicar el repositorio, confirmar el CI en verde (Node 22 y 24 en Linux) y repetir CP-12 desde GitHub.</td><td>Angelo Chavez</td><td>Cumplida (run 47718433460, E5)</td></tr>
+<tr><td>C1</td><td>Publicar el repositorio, confirmar el CI en verde (Node 22 y 24 en Linux) y repetir CP-12 desde GitHub.</td><td>Angelo Chavez</td><td>Cumplida (run 47718860883, E5)</td></tr>
 <tr><td>C2</td><td>Declarar en el README que el uso es monousuario (un proceso a la vez) hasta implementar M1.</td><td>Angelo Chavez</td><td>Cumplida (README §3)</td></tr>
 </tbody></table>
 

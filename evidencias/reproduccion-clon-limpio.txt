@@ -1,22 +1,22 @@
 # CP-12 (manual) — Reproducción del README en un clon limpio desde GitHub
-# fecha: 2026-12-06 18:48:56 -0500 | node v24.21.0 | git 2.55.0.windows.3 | Windows 11
+# fecha: 2026-12-06 18:53:19 -0500 | node v24.21.0 | git 2.55.0.windows.3 | Windows 11
 $ git clone https://github.com/AngeloChavezZ/gestor-tareas-calidad.git
   -> exit 0
 $ cd gestor-tareas-calidad
-  commit: e870442; node_modules presente: no
+  commit: 87b1583; node_modules presente: no
 $ npm test
-✔ CP-10 [P/N] CLI de extremo a extremo: códigos de salida y mensajes sin trazas (1707.6445ms)
-✔ CP-01 [P] crear una tarea válida la guarda como pendiente con título recortado (13.5157ms)
-✔ CP-02 [P] consultar: listar todas, filtrar por estado y obtener por id (15.4625ms)
-✔ CP-03 [P] actualizar estado pendiente → en_progreso → completada registra la fecha (12.4702ms)
-✔ CP-04 [P] eliminar una tarea la quita sin afectar a las demás (12.1816ms)
-✔ CP-05 [P] las tareas persisten entre sesiones y no quedan archivos temporales (18.8953ms)
-✔ CP-09 [R] recuperación ante archivo corrupto (JSON truncado y no-arreglo) (25.082ms)
-✔ CP-11 [D] crear y listar 500 tareas en ≤ 5000 ms (1481.154ms)
-ℹ tiempo medido: 1474 ms (2.95 ms por creación)
-✔ CP-06 [N] entradas inválidas se rechazan y el archivo no cambia (17.9182ms)
-✔ CP-07 [L] valores límite de título (1/120/121) y descripción (500/501) (12.0799ms)
-✔ CP-08 [N] estado inválido, id inexistente o vacío y filtro inválido (8.3451ms)
+✔ CP-10 [P/N] CLI de extremo a extremo: códigos de salida y mensajes sin trazas (1589.9021ms)
+✔ CP-01 [P] crear una tarea válida la guarda como pendiente con título recortado (20.6109ms)
+✔ CP-02 [P] consultar: listar todas, filtrar por estado y obtener por id (16.0943ms)
+✔ CP-03 [P] actualizar estado pendiente → en_progreso → completada registra la fecha (8.723ms)
+✔ CP-04 [P] eliminar una tarea la quita sin afectar a las demás (15.015ms)
+✔ CP-05 [P] las tareas persisten entre sesiones y no quedan archivos temporales (28.6284ms)
+✔ CP-09 [R] recuperación ante archivo corrupto (JSON truncado y no-arreglo) (33.7712ms)
+✔ CP-11 [D] crear y listar 500 tareas en ≤ 5000 ms (1360.2766ms)
+ℹ tiempo medido: 1350 ms (2.70 ms por creación)
+✔ CP-06 [N] entradas inválidas se rechazan y el archivo no cambia (12.9431ms)
+✔ CP-07 [L] valores límite de título (1/120/121) y descripción (500/501) (11.0102ms)
+✔ CP-08 [N] estado inválido, id inexistente o vacío y filtro inválido (6.971ms)
 ℹ tests 11
 ℹ suites 0
 ℹ pass 11
@@ -24,6 +24,6 @@ $ npm test
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1941.5286
+ℹ duration_ms 1905.9313
   -> exit 0
 # Resultado: APROBADO — 3 comandos desde GitHub, sin npm install, 11/11 casos en verde.
