@@ -25,10 +25,10 @@
 
 | Módulo | Responsabilidad única | Líneas |
 |--------|-----------------------|--------|
-| `src/cli.js` | Interfaz de línea de comandos y códigos de salida | 106 |
+| `src/cli.js` | Interfaz de línea de comandos y códigos de salida | 112 |
 | `src/servicioTareas.js` | Crear, consultar, actualizar estado y eliminar | 72 |
 | `src/repositorioJson.js` | Leer y escribir el archivo JSON de forma segura | 67 |
-| `src/validaciones.js` | Reglas de título, descripción, estado e id | 59 |
+| `src/validaciones.js` | Reglas de título, descripción, estado e id | 66 |
 | `src/errores.js` | Jerarquía de errores con `codigo` estable | 37 |
 | `src/index.js` | API pública del paquete | 4 |
 

@@ -59,6 +59,10 @@ node src/cli.js ayuda
 * Si el archivo JSON está dañado, se respalda como `tareas.json.corrupto-<fecha>` y la
   aplicación continúa con una lista vacía, mostrando un aviso.
 
+> **Uso monousuario:** la herramienta está pensada para un solo proceso a la vez; dos
+> procesos que escriben simultáneamente pueden perder una actualización (riesgo residual
+> RR1, ver `docs/04`).
+
 Reglas: título obligatorio de 1 a 120 caracteres, sin saltos de línea; descripción
 opcional de hasta 500 caracteres.
 
