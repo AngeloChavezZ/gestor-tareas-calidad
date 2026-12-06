@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RepositorioJson } from './repositorioJson.js';
 import { ServicioTareas } from './servicioTareas.js';
-import { ErrorTareas } from './errores.js';
+import { ErrorTareas, ErrorValidacion } from './errores.js';
 import { ESTADOS } from './validaciones.js';
 
 /** Códigos de salida: 0 éxito, 1 error del usuario, 2 error interno o de almacenamiento. */
@@ -28,7 +28,13 @@ export function analizarArgumentos(args) {
   const opciones = {};
   for (let i = 0; i < args.length; i += 1) {
     if (args[i].startsWith('--')) {
-      opciones[args[i].slice(2)] = args[i + 1];
+      const nombre = args[i].slice(2);
+      const valor = args[i + 1];
+      // D-02: una opción sin valor no debe ignorarse en silencio.
+      if (valor === undefined || valor.startsWith('--')) {
+        throw new ErrorValidacion(`La opción --${nombre} requiere un valor.`, nombre);
+      }
+      opciones[nombre] = valor;
       i += 1;
     } else {
       posicionales.push(args[i]);
@@ -39,7 +45,7 @@ export function analizarArgumentos(args) {
 
 function formatear(tarea) {
   const marca = { pendiente: '[ ]', en_progreso: '[~]', completada: '[x]' }[tarea.estado];
-  const desc = tarea.descripcion ? ` — ${tarea.descripcion}` : '';
+  const desc = tarea.descripcion ? ` — ${tarea.descripcion.replace(/\s+/g, ' ')}` : '';
   return `${marca} ${tarea.id}  ${tarea.titulo}${desc}`;
 }
 
@@ -49,8 +55,8 @@ function formatear(tarea) {
  */
 export function ejecutar(args, { servicio, salida = console.log, error = console.error }) {
   const [comando, ...resto] = args;
-  const { posicionales, opciones } = analizarArgumentos(resto);
   try {
+    const { posicionales, opciones } = analizarArgumentos(resto);
     switch (comando) {
       case 'crear': {
         const tarea = servicio.crear({ titulo: posicionales[0], descripcion: opciones.desc });

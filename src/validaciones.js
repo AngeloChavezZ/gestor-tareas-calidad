@@ -16,6 +16,13 @@ export function validarTitulo(titulo) {
   if (limpio.length === 0) {
     throw new ErrorValidacion('El título no puede estar vacío.', 'titulo');
   }
+  // D-03: saltos de línea o caracteres de control rompen el listado de una línea por tarea.
+  if (/\p{Cc}/u.test(limpio)) {
+    throw new ErrorValidacion(
+      'El título no puede contener saltos de línea ni caracteres de control.',
+      'titulo',
+    );
+  }
   if (limpio.length > TITULO_MAX) {
     throw new ErrorValidacion(
       `El título admite como máximo ${TITULO_MAX} caracteres (recibidos ${limpio.length}).`,
