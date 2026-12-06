@@ -1,0 +1,23 @@
+$ npm run test
+# fecha: 2026-12-06 18:35:52 -0500 | node v24.21.0 | commit 234bf85
+✔ CP-10 [P/N] CLI de extremo a extremo: códigos de salida y mensajes sin trazas (1601.0977ms)
+✔ CP-01 [P] crear una tarea válida la guarda como pendiente con título recortado (13.4336ms)
+✔ CP-02 [P] consultar: listar todas, filtrar por estado y obtener por id (15.1119ms)
+✔ CP-03 [P] actualizar estado pendiente → en_progreso → completada registra la fecha (9.3296ms)
+✔ CP-04 [P] eliminar una tarea la quita sin afectar a las demás (11.4796ms)
+✔ CP-05 [P] las tareas persisten entre sesiones y no quedan archivos temporales (64.4702ms)
+✔ CP-09 [R] recuperación ante archivo corrupto (JSON truncado y no-arreglo) (81.5132ms)
+✔ CP-11 [D] crear y listar 500 tareas en ≤ 5000 ms (1656.9442ms)
+ℹ tiempo medido: 1629 ms (3.26 ms por creación)
+✔ CP-06 [N] entradas inválidas se rechazan y el archivo no cambia (46.5553ms)
+✔ CP-07 [L] valores límite de título (1/120/121) y descripción (500/501) (12.2691ms)
+✔ CP-08 [N] estado inválido, id inexistente o vacío y filtro inválido (7.9ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2024.6821
+# código de salida: 0

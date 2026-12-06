@@ -1,0 +1,37 @@
+$ npm run coverage
+# fecha: 2026-12-06 18:35:55 -0500 | node v24.21.0 | commit 234bf85
+✔ CP-10 [P/N] CLI de extremo a extremo: códigos de salida y mensajes sin trazas (1607.1642ms)
+✔ CP-01 [P] crear una tarea válida la guarda como pendiente con título recortado (19.5001ms)
+✔ CP-02 [P] consultar: listar todas, filtrar por estado y obtener por id (77.9392ms)
+✔ CP-03 [P] actualizar estado pendiente → en_progreso → completada registra la fecha (11.0801ms)
+✔ CP-04 [P] eliminar una tarea la quita sin afectar a las demás (11.3264ms)
+✔ CP-05 [P] las tareas persisten entre sesiones y no quedan archivos temporales (16.9301ms)
+✔ CP-09 [R] recuperación ante archivo corrupto (JSON truncado y no-arreglo) (89.7634ms)
+✔ CP-11 [D] crear y listar 500 tareas en ≤ 5000 ms (1342.1795ms)
+ℹ tiempo medido: 1304 ms (2.61 ms por creación)
+✔ CP-06 [N] entradas inválidas se rechazan y el archivo no cambia (48.0523ms)
+✔ CP-07 [L] valores límite de título (1/120/121) y descripción (500/501) (12.2236ms)
+✔ CP-08 [N] estado inválido, id inexistente o vacío y filtro inválido (7.0377ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1847.6426
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------
+ℹ file                | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------
+ℹ src                 |        |          |         | 
+ℹ  cli.js             |  97.17 |    63.64 |   80.00 | 90-92
+ℹ  errores.js         |  91.89 |   100.00 |   75.00 | 34-36
+ℹ  repositorioJson.js |  88.06 |    73.33 |   80.00 | 48-50 59-63
+ℹ  servicioTareas.js  | 100.00 |   100.00 |  100.00 | 
+ℹ  validaciones.js    | 100.00 |   100.00 |  100.00 | 
+ℹ --------------------------------------------------------------------
+ℹ all files           |  95.89 |    88.73 |   89.66 | 
+ℹ --------------------------------------------------------------------
+ℹ end of coverage report
+# código de salida: 0
