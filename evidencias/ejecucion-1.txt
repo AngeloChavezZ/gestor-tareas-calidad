@@ -1,5 +1,5 @@
 $ npm run test
-# fecha: 2026-12-06 18:35:26 -0500 | node v24.21.0 | commit 2552d86
+# fecha: 2026-12-06 18:35:26 -0500 | node v24.21.0 | commit 60c3790
 node:internal/modules/cjs/loader:1568
   throw err;
   ^

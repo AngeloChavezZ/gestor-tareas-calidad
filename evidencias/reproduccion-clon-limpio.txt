@@ -3,7 +3,7 @@
 $ git clone https://github.com/AngeloChavezZ/gestor-tareas-calidad.git
   -> exit 0
 $ cd gestor-tareas-calidad
-  commit: 2b75fe7; node_modules presente: no
+  commit: e870442; node_modules presente: no
 $ npm test
 ✔ CP-10 [P/N] CLI de extremo a extremo: códigos de salida y mensajes sin trazas (1707.6445ms)
 ✔ CP-01 [P] crear una tarea válida la guarda como pendiente con título recortado (13.5157ms)

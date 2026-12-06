@@ -110,7 +110,7 @@
 </tbody></table>
 
 <h2>1.4 Criterios de aceptación fijados antes de probar</h2>
-<p>Los criterios se registraron en el primer commit (<code>1527c17</code>), antes de escribir las pruebas, para que no se ajustaran a los resultados. Obligatorios: <b>CA-1</b> 100 % de operaciones básicas cubiertas; <b>CA-2</b> cero defectos críticos o altos abiertos; <b>CA-3</b> ≥ 80 % de casos aprobados. Complementarios: CA-4 tasa de ejecución 100 %; CA-5 entradas inválidas rechazadas sin modificar datos; CA-6 recuperación con respaldo; CA-7 cobertura ≥ 85 %/75 %; CA-8 500 tareas en ≤ 5 s; CA-9 README en ≤ 3 comandos. Regla: <i>aceptable</i> si se cumple todo; <i>aceptable con condiciones</i> si se cumplen CA-1 a CA-3 pero falla algún complementario o quedan riesgos residuales que exigen acciones; <i>requiere correcciones</i> si falla un obligatorio. Los umbrales son <b>didácticos</b>, no exigencias de las normas.</p>
+<p>Los criterios se registraron en el primer commit (<code>d5f6574</code>), antes de escribir las pruebas, para que no se ajustaran a los resultados. Obligatorios: <b>CA-1</b> 100 % de operaciones básicas cubiertas; <b>CA-2</b> cero defectos críticos o altos abiertos; <b>CA-3</b> ≥ 80 % de casos aprobados. Complementarios: CA-4 tasa de ejecución 100 %; CA-5 entradas inválidas rechazadas sin modificar datos; CA-6 recuperación con respaldo; CA-7 cobertura ≥ 85 %/75 %; CA-8 500 tareas en ≤ 5 s; CA-9 README en ≤ 3 comandos. Regla: <i>aceptable</i> si se cumple todo; <i>aceptable con condiciones</i> si se cumplen CA-1 a CA-3 pero falla algún complementario o quedan riesgos residuales que exigen acciones; <i>requiere correcciones</i> si falla un obligatorio. Los umbrales son <b>didácticos</b>, no exigencias de las normas.</p>
 
 <div class="refl"><h2>Reflexión crítica — contexto y alcance</h2>
 <p>ISO/IEC 25010 ofrece nueve características, pero evaluarlas todas habría producido una matriz extensa y superficial. Elegirlas a partir de los riesgos obligó a justificar también lo que se dejaba fuera, y eso hizo visible un supuesto importante: la herramienta es monousuario. Si ese supuesto cambiara (por ejemplo, un equipo compartiendo el archivo), Seguridad y Compatibilidad pasarían a ser relevantes y la matriz quedaría incompleta.</p>
@@ -218,14 +218,14 @@
 <table>
 <thead><tr><th style="width:6%">Ejec.</th><th style="width:10%">Commit</th><th>Qué se ejecutó y resultado</th><th style="width:13%">Aprobados</th></tr></thead>
 <tbody>
-<tr><td>E1</td><td><code>2552d86</code></td><td><code>npm test</code>: el script pasaba la carpeta <code>tests/</code> a <code>node --test</code>, que la trató como módulo. Ningún caso se ejecutó (<b>D-01</b>). Se aplicó el criterio de suspensión.</td><td class="ko-t">0 / 11</td></tr>
-<tr><td>E2</td><td><code>234bf85</code></td><td>Tras corregir D-01: todos los casos automatizados en verde. Luego, una sesión exploratoria de la CLI (11 comandos) encontró <b>D-02</b> y <b>D-03</b>.</td><td class="ok-t">11 / 11</td></tr>
-<tr><td>E3</td><td><code>b1a9a76</code>*</td><td>Pruebas de regresión añadidas y ejecutadas <b>antes</b> de corregir: CP-06 y CP-10 fallan, lo que confirma ambos defectos.</td><td class="ko-t">9 / 11</td></tr>
-<tr><td>E4</td><td><code>23b268b</code></td><td>Reejecución completa tras la corrección, más la cobertura.</td><td class="ok-t">11 / 11</td></tr>
-<tr><td>E5</td><td><code>2b75fe7</code></td><td>CP-12 manual: clon limpio <b>desde GitHub</b> → <code>npm test</code> (3 comandos, sin <code>node_modules</code>).</td><td class="ok-t">1 / 1</td></tr>
-<tr><td>E6</td><td><code>2b75fe7</code></td><td>CI en GitHub Actions (Ubuntu, Node 22 y 24), run 47718433460: pruebas y cobertura en verde.</td><td class="ok-t">2 / 2 jobs</td></tr>
+<tr><td>E1</td><td><code>60c3790</code></td><td><code>npm test</code>: el script pasaba la carpeta <code>tests/</code> a <code>node --test</code>, que la trató como módulo. Ningún caso se ejecutó (<b>D-01</b>). Se aplicó el criterio de suspensión.</td><td class="ko-t">0 / 11</td></tr>
+<tr><td>E2</td><td><code>d50aaa4</code></td><td>Tras corregir D-01: todos los casos automatizados en verde. Luego, una sesión exploratoria de la CLI (11 comandos) encontró <b>D-02</b> y <b>D-03</b>.</td><td class="ok-t">11 / 11</td></tr>
+<tr><td>E3</td><td><code>e524543</code>*</td><td>Pruebas de regresión añadidas y ejecutadas <b>antes</b> de corregir: CP-06 y CP-10 fallan, lo que confirma ambos defectos.</td><td class="ko-t">9 / 11</td></tr>
+<tr><td>E4</td><td><code>c83e0c5</code></td><td>Reejecución completa tras la corrección, más la cobertura.</td><td class="ok-t">11 / 11</td></tr>
+<tr><td>E5</td><td><code>e870442</code></td><td>CP-12 manual: clon limpio <b>desde GitHub</b> → <code>npm test</code> (3 comandos, sin <code>node_modules</code>).</td><td class="ok-t">1 / 1</td></tr>
+<tr><td>E6</td><td><code>e870442</code></td><td>CI en GitHub Actions (Ubuntu, Node 22 y 24), run 47718433460: pruebas y cobertura en verde.</td><td class="ok-t">2 / 2 jobs</td></tr>
 </tbody></table>
-<p class="cap">* Pruebas del commit <code>b1a9a76</code> ejecutadas sobre el <code>src/</code> sin corregir de <code>4382f1f</code>. Todas las salidas están en <code>evidencias/</code>.</p>
+<p class="cap">* Pruebas del commit <code>e524543</code> ejecutadas sobre el <code>src/</code> sin corregir de <code>a71f612</code>. Todas las salidas están en <code>evidencias/</code>.</p>
 <table>
 <thead><tr><th style="width:6%">ID</th><th>Defecto</th><th style="width:9%">Severidad</th><th style="width:27%">Causa raíz y corrección</th><th style="width:9%">Estado</th></tr></thead>
 <tbody>
@@ -236,7 +236,7 @@
 
 <div class="two">
 <div>
-<pre class="term"><span class="dim">$ npm test   # E4, commit 23b268b</span>
+<pre class="term"><span class="dim">$ npm test   # E4, commit c83e0c5</span>
 <span class="ok">✔</span> CP-10 CLI de extremo a extremo (1634 ms)
 <span class="ok">✔</span> CP-01 crear una tarea válida (41 ms)
 <span class="ok">✔</span> CP-02 consultar: listar, filtrar, obtener

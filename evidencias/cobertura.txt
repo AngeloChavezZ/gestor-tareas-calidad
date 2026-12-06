@@ -1,5 +1,5 @@
 $ npm run coverage
-# fecha: 2026-12-06 18:37:57 -0500 | node v24.21.0 | commit 23b268b
+# fecha: 2026-12-06 18:37:57 -0500 | node v24.21.0 | commit c83e0c5
 ✔ CP-10 [P/N] CLI de extremo a extremo: códigos de salida y mensajes sin trazas (2014.6179ms)
 ✔ CP-01 [P] crear una tarea válida la guarda como pendiente con título recortado (13.0023ms)
 ✔ CP-02 [P] consultar: listar todas, filtrar por estado y obtener por id (16.9906ms)

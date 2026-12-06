@@ -1,5 +1,5 @@
 $ npm run test
-# fecha: 2026-12-06 18:37:53 -0500 | node v24.21.0 | commit 23b268b
+# fecha: 2026-12-06 18:37:53 -0500 | node v24.21.0 | commit c83e0c5
 ✔ CP-10 [P/N] CLI de extremo a extremo: códigos de salida y mensajes sin trazas (1634.8121ms)
 ✔ CP-01 [P] crear una tarea válida la guarda como pendiente con título recortado (41.4212ms)
 ✔ CP-02 [P] consultar: listar todas, filtrar por estado y obtener por id (20.7645ms)

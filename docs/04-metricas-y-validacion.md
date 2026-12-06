@@ -6,21 +6,21 @@ Ambiente: Windows 11, Node.js 24.21.0, npm 11.19.0. Todas las salidas están en 
 
 | Ejec. | Commit evaluado | Qué se ejecutó | Resultado | Evidencia |
 |-------|-----------------|----------------|-----------|-----------|
-| E1 | `2552d86` | `npm test` (11 casos automatizados) | **0 de 11 ejecutados**: el script pasaba un directorio a `node --test` → defecto **D-01**. Se aplica el criterio de suspensión del plan | `ejecucion-1.txt` |
-| E2 | `234bf85` | `npm test` tras corregir D-01 + cobertura | 11/11 aprobados; líneas 95,89 %, ramas 88,73 % | `ejecucion-2.txt` |
-| E2-X | `234bf85` | Sesión exploratoria de la CLI (≈ 20 min, 11 comandos) | Hallazgos **D-02** y **D-03**; fallo de escritura bien controlado | `exploratoria-cli.txt` |
-| E3 | `src` de `4382f1f` + pruebas de `b1a9a76` | Pruebas de regresión añadidas antes de corregir | 9/11 aprobados (CP-06 y CP-10 fallan, confirmando D-02 y D-03) | `regresion-antes-de-corregir.txt` |
-| E4 | `23b268b` | Reejecución completa + cobertura | **11/11** aprobados; líneas 96,05 %, ramas 89,19 % | `ejecucion-3-reejecucion.txt`, `cobertura.txt` |
-| E5 | `2b75fe7` | CP-12 manual: clon limpio **desde GitHub** → `npm test` | Aprobado con 3 comandos, sin `npm install` | `reproduccion-clon-limpio.txt` |
-| E6 | `2b75fe7` | Workflow de CI en GitHub Actions (Ubuntu, Node 22 y 24), run 47718433460 | Pruebas y cobertura en verde en ambas versiones | `ci-github-actions.txt` |
+| E1 | `60c3790` | `npm test` (11 casos automatizados) | **0 de 11 ejecutados**: el script pasaba un directorio a `node --test` → defecto **D-01**. Se aplica el criterio de suspensión del plan | `ejecucion-1.txt` |
+| E2 | `d50aaa4` | `npm test` tras corregir D-01 + cobertura | 11/11 aprobados; líneas 95,89 %, ramas 88,73 % | `ejecucion-2.txt` |
+| E2-X | `d50aaa4` | Sesión exploratoria de la CLI (≈ 20 min, 11 comandos) | Hallazgos **D-02** y **D-03**; fallo de escritura bien controlado | `exploratoria-cli.txt` |
+| E3 | `src` de `a71f612` + pruebas de `e524543` | Pruebas de regresión añadidas antes de corregir | 9/11 aprobados (CP-06 y CP-10 fallan, confirmando D-02 y D-03) | `regresion-antes-de-corregir.txt` |
+| E4 | `c83e0c5` | Reejecución completa + cobertura | **11/11** aprobados; líneas 96,05 %, ramas 89,19 % | `ejecucion-3-reejecucion.txt`, `cobertura.txt` |
+| E5 | `e870442` | CP-12 manual: clon limpio **desde GitHub** → `npm test` | Aprobado con 3 comandos, sin `npm install` | `reproduccion-clon-limpio.txt` |
+| E6 | `e870442` | Workflow de CI en GitHub Actions (Ubuntu, Node 22 y 24), run 47718433460 | Pruebas y cobertura en verde en ambas versiones | `ci-github-actions.txt` |
 
 ## 2. Registro de defectos
 
 | ID | Detectado en | Descripción | Severidad | Causa raíz | Corrección | Reejecución | Estado |
 |----|--------------|-------------|-----------|------------|------------|-------------|--------|
-| D-01 | E1 | `npm test` no ejecutaba ningún caso: `node --test tests/` interpreta la carpeta como módulo | **Alta** (bloquea toda la verificación y el README) | Suposición no verificada sobre el ejecutor | Patrón `"tests/**/*.test.js"` en `test` y `coverage` (`234bf85`) | E2: 11/11 | Cerrado |
-| D-02 | E2-X | `listar --estado` (sin valor) lista **todo** en silencio; `crear "X" --desc` se acepta sin descripción | **Media** (resultado engañoso; alternativa: escribir el valor) | El análisis de argumentos no validaba opciones incompletas; ningún caso diseñado cubría esa partición | `ErrorValidacion` "La opción --x requiere un valor" (`23b268b`) | E3 falla → E4 pasa (CP-10) | Cerrado |
-| D-03 | E2-X | Un título con salto de línea se guarda y el listado muestra una tarea en dos líneas | **Media** (salida ambigua para personas y scripts) | Regla de título sin restricción de caracteres de control | Se rechazan caracteres de control en el título; la descripción se muestra en una línea (`23b268b`) | E3 falla → E4 pasa (CP-06) | Cerrado |
+| D-01 | E1 | `npm test` no ejecutaba ningún caso: `node --test tests/` interpreta la carpeta como módulo | **Alta** (bloquea toda la verificación y el README) | Suposición no verificada sobre el ejecutor | Patrón `"tests/**/*.test.js"` en `test` y `coverage` (`d50aaa4`) | E2: 11/11 | Cerrado |
+| D-02 | E2-X | `listar --estado` (sin valor) lista **todo** en silencio; `crear "X" --desc` se acepta sin descripción | **Media** (resultado engañoso; alternativa: escribir el valor) | El análisis de argumentos no validaba opciones incompletas; ningún caso diseñado cubría esa partición | `ErrorValidacion` "La opción --x requiere un valor" (`c83e0c5`) | E3 falla → E4 pasa (CP-10) | Cerrado |
+| D-03 | E2-X | Un título con salto de línea se guarda y el listado muestra una tarea en dos líneas | **Media** (salida ambigua para personas y scripts) | Regla de título sin restricción de caracteres de control | Se rechazan caracteres de control en el título; la descripción se muestra en una línea (`c83e0c5`) | E3 falla → E4 pasa (CP-06) | Cerrado |
 
 ## 3. Métricas
 
@@ -68,7 +68,7 @@ operación) frente a un límite de 5 000 ms → **cumple CA-8** con margen de 3,
   reescribe el archivo completo, el costo crece linealmente con el número de tareas; el
   umbral de 5 s es didáctico.
 * **Falta de independencia:** la misma persona desarrolló y probó, lo que introduce sesgo
-  de confirmación. Se mitigó fijando criterios antes de probar (commit `1527c17`) y con una
+  de confirmación. Se mitigó fijando criterios antes de probar (commit `d5f6574`) y con una
   sesión exploratoria, pero no se elimina.
 * **Plataforma:** la evidencia local es de Windows y la de Linux proviene del CI (Node 22 y 24,
   run 47718433460). macOS no se probó.

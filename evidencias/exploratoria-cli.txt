@@ -1,4 +1,4 @@
-# Sesión exploratoria CLI — 2026-12-06 18:36 — node v24.21.0 — commit 234bf85
+# Sesión exploratoria CLI — 2026-12-06 18:36 — node v24.21.0 — commit d50aaa4
 $ tareas crear Tarea A
 Tarea creada: 43d63f7f-37a6-4499-9500-f1e9383c3069
   -> exit 0
